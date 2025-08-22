@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Assessment Task Management
 
-## Getting Started
+A full-stack task management application built with Next.js, Prisma, PostgreSQL, NextAuth, and TailwindCSS. Users can register, log in, and manage their personal tasks in a clean dashboard.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- User authentication (register/login) with secure password hashing
+- Task CRUD: create, view, update, and delete tasks
+- Filter tasks by status (all, pending, completed)
+- Responsive, modern UI using TailwindCSS and Radix UI components
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `app/` – Next.js app directory (routing, pages, API routes)
+- `components/` – Reusable UI and feature components
+- `lib/` – Auth, Prisma client, utilities, validation
+- `prisma/` – Prisma schema for User and Task models
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup Instructions
 
-## Learn More
+1. **Clone the repository**
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   git clone <your-repo-url>
+   cd assesment-task-management
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Install dependencies**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+3. **Configure environment variables**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   - Create a `.env` file in the root directory.
+   - Add your PostgreSQL connection string:
+     ```
+     DATABASE_URL=postgresql://USER:PASSWORD@HOST:PORT/DATABASE
+     ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Set up the database**
+
+   ```bash
+   npx prisma migrate dev --name init
+   ```
+
+5. **Run the development server**
+   ```bash
+   npm run dev
+   ```
+   Visit [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Approach
+
+- **Authentication:** Used NextAuth with Prisma adapter for secure, session-based authentication. Passwords are hashed using bcrypt.
+- **Data Modeling:** Designed simple User and Task models in Prisma. Each user can have multiple tasks.
+- **API Routes:** Implemented RESTful API endpoints for task management, protected by authentication.
+- **Frontend:** Built a dashboard with React functional components, using hooks for state and effects. TaskBoard handles all task interactions and filtering.
+- **UI/UX:** Leveraged TailwindCSS and Radix UI for a clean, accessible, and responsive interface.
